@@ -1,0 +1,324 @@
+/* =========================================
+   VARIABILI GLOBALI E SETUP
+   ========================================= */
+:root {
+  --colore-primario: #40513B; /* Verde Militare Scuro */
+  --colore-hover: #5A7153;    /* Verde Oliva */
+  --testo-scuro: #1b2419;
+  --testo-grigio: #4a5448;
+  --sfondo-chiaro: #f4f6f3;
+  --bianco: #FFFFFF;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--sfondo-chiaro);
+  color: var(--testo-scuro);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-titolo, .titolo-sezione, .nome-servizio {
+  font-family: "Montserrat", sans-serif; /* Font solido e autoritario */
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   NAVBAR E MENU (Responsive)
+   ========================================= */
+.navbar-custom {
+  background-color: #1a2118 !important; /* Verde scurissimo, quasi nero */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.logo-img {
+  max-width: 120px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.link-item a {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.link-item a:hover {
+  color: var(--colore-primario) !important;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+  border-color: var(--colore-primario);
+}
+
+@media (min-width: 992px) {
+  .link-item a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--colore-primario);
+    transition: width 0.3s ease;
+  }
+  .link-item a:hover::after {
+    width: 80%;
+  }
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero-custom {
+  position: relative;
+  height: 80vh;
+  max-height: 600px;
+  overflow: hidden;
+  color: var(--bianco);
+  text-align: center;
+  border-radius: 0px 0px 15px 15px; /* Bordi squadrati ma moderni */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hero-media {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+
+.hero-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(27, 36, 25, 0.5), rgba(27, 36, 25, 0.8));
+  z-index: 2;
+}
+
+.hero-titolo {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero-sottotitolo {
+  font-size: 1.6rem;
+  color: #8da47f; /* Verde salvia chiaro per il contrasto */
+  font-weight: 700;
+}
+
+.hero-testo {
+  font-size: 1.2rem;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   BOTTONI GLOBALI
+   ========================================= */
+.bottone, .btn-leggi {
+  background: var(--colore-primario);
+  color: var(--bianco) !important;
+  border: none;
+  border-radius: 4px; /* Bottone squadrato e deciso */
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 30px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(64, 81, 59, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.bottone:hover, .btn-leggi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(64, 81, 59, 0.5);
+  background: var(--colore-hover);
+}
+
+.btn-leggi {
+  font-size: 0.85rem;
+  padding: 8px 18px;
+  margin-top: 15px;
+}
+
+/* =========================================
+   SEZIONI E TITOLI
+   ========================================= */
+.sezione-custom {
+  background-color: transparent;
+}
+
+.titolo-sezione {
+  font-size: 2.5rem;
+  color: var(--testo-scuro);
+  text-align: center;
+  position: relative;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+.titolo-sezione::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background-color: var(--colore-primario);
+}
+
+/* =========================================
+   CARDS SERVIZI (Ex Coach)
+   ========================================= */
+.card-servizio {
+  background-color: var(--bianco);
+  border-radius: 8px; /* Meno arrotondate, più serie */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 4px solid var(--colore-primario); /* Bordo inferiore militare */
+}
+
+.card-servizio:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(64, 81, 59, 0.15); 
+}
+
+.foto-servizio {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.nome-servizio {
+  font-size: 1.6rem;
+  color: var(--testo-scuro);
+  font-weight: 700;
+}
+
+.descrizione-servizio {
+  color: var(--testo-grigio);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   TESTO TRONCATO (PER JS)
+   ========================================= */
+.testo-troncato {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.testo-espanso {
+  -webkit-line-clamp: unset;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer-custom {
+  background-color: #1a2118;
+  color: var(--bianco);
+  margin-top: 50px;
+}
+
+.footer-titolo {
+  font-size: 2rem;
+  color: var(--bianco);
+  letter-spacing: 2px;
+}
+
+.footer-testo {
+  color: #8da47f;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.testo-grigio-chiaro {
+  color: #9ba697;
+}
+
+.titolo-footer-col {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.2rem;
+  color: var(--bianco);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-indirizzo {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.link-mappa {
+  color: #9ba697; 
+  text-decoration: none; 
+  transition: color 0.3s ease; 
+  display: inline-block;
+}
+
+.link-mappa:hover {
+  color: var(--colore-hover); 
+}
+
+.link-evidenziato {
+  color: var(--colore-primario) !important;
+  font-weight: 700 !important;
+}
+
+.link-evidenziato:hover {
+  color: var(--colore-hover) !important;
+}
+
+/* Bottone Instagram Footer */
+.social-btn {
+  display: inline-block;
+  background-color: transparent;
+  border: 2px solid var(--colore-primario);
+  color: var(--bianco);
+  padding: 10px 24px;
+  border-radius: 4px; /* Coerente con gli altri bottoni */
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+  background-color: var(--colore-primario);
+  color: var(--bianco);
+  transform: translateY(-2px);
+}
